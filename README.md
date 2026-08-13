@@ -1,4 +1,4 @@
-# My SoC — RISC-V System-on-Chip Simulation
+# Building a RISC-V System-on-Chip
 
 A compact, reproducible **RISC-V System-on-Chip (SoC)** built and simulated in **Verilator**. The design combines an **Ibex RV32 processor**, a generated **TileLink interconnect**, memory-mapped RAM, and a UART peripheral. The complete flow runs inside Ubuntu on **WSL 2** and is built through **FuseSoC**.
 

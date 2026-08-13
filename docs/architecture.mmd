@@ -1,0 +1,20 @@
+flowchart LR
+    CPU[Ibex RISC-V Core\nRV32] --> TL[TileLink Interconnect\nGenerated xbar_main]
+    TL --> RAM[Memory-Mapped RAM\nCode + Data\n0x0010_0000]
+    TL --> UART[Memory-Mapped UART\nSerial Output\n0x8000_0000]
+    SW[hello_world.c\nRISC-V ELF] --> RAM
+    SIM[Verilator Simulation\nFuseSoC + C++ DPI] --> CPU
+    SIM --> RAM
+    SIM --> UART
+
+    classDef core fill:#1f4e79,color:#fff,stroke:#0b2740,stroke-width:2px;
+    classDef bus fill:#6f42c1,color:#fff,stroke:#3f2672,stroke-width:2px;
+    classDef device fill:#198754,color:#fff,stroke:#0b4d2d,stroke-width:2px;
+    classDef sw fill:#d97706,color:#fff,stroke:#7c4300,stroke-width:2px;
+    classDef sim fill:#475569,color:#fff,stroke:#1e293b,stroke-width:2px;
+
+    class CPU core;
+    class TL bus;
+    class RAM,UART device;
+    class SW sw;
+    class SIM sim;
